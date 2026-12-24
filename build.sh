@@ -9,6 +9,8 @@ RC=${RC:-i686-w64-mingw32-windres}
 CC=${CC:-i686-w64-mingw32-gcc-win32}
 command -v "$CC" >/dev/null 2>&1 || CC=i686-w64-mingw32-gcc
 mkdir -p dist
+# GitHub snapshot: SQLite amalgamation is split in parts (upload size limit).
+if [ ! -f src/sqlite/sqlite3.c ]; then cat src/sqlite/parts/sqlite3.c.part* > src/sqlite/sqlite3.c; fi
 $RC src/app.rc -O coff -o dist/app.res
 # SQLite amalgamation embedded statically (no sqlite3.dll to install).
 # _WIN32_WINNT=0x0501 keeps every import XP/Win7-safe.
