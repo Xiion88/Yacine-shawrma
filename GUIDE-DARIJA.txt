@@ -1,0 +1,25 @@
+Caisse Shawarma +213 — Windows 7 SP1 32-bit (C++ native, ماشي Rust)
+=====================================================================
+SQLite مضمنة داخل التطبيق (بلا DLL): البيانات في caisse-win7.db، وcaisse-win7.dat القديم يتحول وحدو بلا ضياع.
+التنصيب: شغل Caisse-Shawarma-213-Win7-V1.1.0-Setup.exe وتبع الخطوات.
+الأيقونة (اللوغو) تتحط في سطح المكتب وStart، والتطبيق يبدا مع Windows.
+عند الإقلاع: نافذة فيها سطر يتشارجا. عند الإغلاق: تأكيد Oui/Non + sauvegarde.
+
+واش فيها:
+- 20 منتج [7,2,6,5,0]، Tacos M محذوف، طاكوس M/L/XL:
+  shawarma/crispy 550/650/800، mixte 700/850/1000 (تضغط على الطاكوس وتختار 1/2/3)
+- بوتين: اختيار Frites/Riz إجباري (1/2)
+- À table (8 طاولات 4 فوق 4، المشغولة OCCUPÉE) / À emporter على اليمين
+- Envoyer en cuisine: تيكي 58mm بلا لوغو بلا مشروبات بلا أسعار، يبدا بـ TABLE - Ticket N°
+- تيكي الزبون 58mm عند الخلاص، الطول حسب الطلبية، TABLE حدا رقم التيكي،
+  Total = وحدها والرقم وحدو، Remise تبان غير إذا كاينة، Bienvenue في الأخير
+- الطابعة 237B، الورق 58mm (يتبدل في Réglages إذا حبيت)
+- Remise، En attente، Réimprimer dernier ticket، +500/+1000/+2000، Échap يلغي/يغلق وما يخرجش
+- Journal: Clôture la journée + Remise à zéro (Admin + تأكيد + sauvegarde قبل)
+- Stock / Achats / Bilan (التريسيتي والماء والكراء محذوفين)، Pack فارغ في البداية
+- Sauvegarde أوتوماتيكية كل نهار + عند الإغلاق، 7 نسخ، USB واسترجاع من Réglages
+- النهار/الليل: اضغط على ☀ [○──] ☾ في الفوق
+- À propos: Ouadah Bensalah Nassim، +213779111021، Xiion@icloud.com، OUED RHIOU، MUSE AI
+
+ملاحظة بصراحة: تبنى هنا PE32 32-bit وفحص imports قال صفر دالة Vista+
+(يمشي حتى XP نظريا)، بصح التجربة الحقيقية على iDiPOS Windows 7 SP1 والطابعة 237B عندك.

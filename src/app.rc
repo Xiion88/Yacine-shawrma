@@ -1,0 +1,24 @@
+1 ICON "caisse.ico"
+1 VERSIONINFO
+FILEVERSION 1,1,0,0
+PRODUCTVERSION 1,1,0,0
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040c04b0"
+    BEGIN
+      VALUE "CompanyName", "SHAWARMA +213"
+      VALUE "FileDescription", "Caisse Shawarma +213 - Edition Windows 7 SP1 32-bit SQLite"
+      VALUE "FileVersion", "1.1.0.0"
+      VALUE "InternalName", "CaisseShawarmaWin7"
+      VALUE "LegalCopyright", "Copyright (c) 2026 SHAWARMA +213"
+      VALUE "OriginalFilename", "Caisse-Shawarma-213-Win7.exe"
+      VALUE "ProductName", "Caisse Shawarma +213 Win7"
+      VALUE "ProductVersion", "1.1.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x040c, 1200
+  END
+END
