@@ -1,0 +1,470 @@
+CAISSE SHAWARMA +213 - COMPLETE PROJECT BRIEF (ENGLISH, COPY-PASTE READY)
+Current version: V2.5.2 (PUBLISHED 2026-12-22 as GitHub Latest release caisse-v2.5.2, project OPEN)
+Codebase (PUBLIC, owner made it public on 2026-12-22 so ChatGPT can read it): https://github.com/Xiion88/Shawarma-213
+Release: https://github.com/Xiion88/Shawarma-213/releases/tag/caisse-v2.5.2
+Read the code in that repo FIRST; this brief is the decisions/vetoes/history that the code alone does not explain.
+Date of this brief: 2026-12-22
+
+====================================================================
+0. INSTRUCTIONS FOR THE AI RECEIVING THIS BRIEF
+====================================================================
+You are a senior software engineer. Your job is to CONTINUE / REBUILD this exact point-of-sale application,
+not to invent a different one.
+
+- Do NOT restart from zero with your own design. This app already exists, works, and is used in a real shop.
+  Respect every decision, price, layout rule and veto in this brief exactly as written.
+- Do NOT add features that are not asked for. Several features were tried and explicitly removed by the
+  owner (see section 13, VETOES). Re-adding a vetoed feature is a failure.
+- The owner's latest correction always overrides any older statement.
+- Work offline-first: the shop PC has NO internet. Everything must be embedded in the installer. No cloud,
+  no accounts, no subscriptions, no paid tools. Free/open-source components only.
+- Deliver a real Windows installer (not a portable folder), final version directly - never a version
+  labelled "essai" (trial).
+- Before announcing anything is done, verify it: compile, run the selftest, take screenshots at 1024x768 and
+  800x600 and LOOK at them, and check that the downloadable installer asset really is the version you
+  claim (this exact mistake happened once).
+- Be honest about testing: say plainly what you tested yourself and what still needs testing on the owner's
+  real machines. Never claim "verified on Windows" if you only tested in a VM/emulator/headless.
+- The user interface of the app is in FRENCH. This brief is in English only so you can read it. All screens,
+  buttons and messages in the app stay in French, exactly as named in this brief.
+- The owner communicates in Algerian Darija (Arabic dialect) and French. Keep explanations simple and
+  numbered when he asks "what do I do?".
+
+====================================================================
+1. SHOP IDENTITY
+====================================================================
+- Shop name: SHAWARMA +213
+- Shop phone (shown in the app header): 0552568615
+- Identity colours: dark green + fire orange, flame + shawarma spit logo, "+213" badge.
+- "ORIGINAL TASTE" appears ONLY on the logo, the printed ticket and the installer branding. In the app
+  header it was REPLACED by the phone number 0552568615 (V2.4.1). Do not put it back in the header.
+- "A propos" button (bottom of the sidebar, with Calculatrice, separated from the rest) opens an
+  "A propos" window showing: logo, Version 2.5.2, Build 252.20261222,
+  Createur de l'application : Ouadah ben salah nassim (owner spelling given 2026-12-22)
+    +213779111021
+    xiion@icloud.com
+    OUED RHIOU
+    MUSE AI
+  plus a credits line (themes/icons project creations, MIT style; Inter SIL OFL).
+- App icon: iOS-style 3D squircle, emerald glass, spit + flames, orange "+213" pill, no tiny text. Same icon
+  in header, PIN screen, window/taskbar, desktop shortcut and installer.
+
+====================================================================
+2. HARDWARE TARGETS (TWO MACHINES + ONE SEPARATE EDITION)
+====================================================================
+Machine A - shop PC (main machine):
+- Windows 7 (also must run on Windows 10), Intel i3 5th generation, 4 GB RAM, ordinary PC, mouse + keyboard,
+  NOT touch, NO internet.
+- The app must stay light: Java heap capped around 512 MB, pictograms optimized to 512 px JPEG, no heavy
+  animations or expensive shadows, SQLite, one screen at a time.
+
+Machine B - red iDiPOS touchscreen POS:
+- Intel Atom D525 1.80 GHz, 2 GB RAM, touchscreen, small screen (design and test at 1024x768, also 800x600).
+- It originally ran Windows XP Pro SP3; Windows 7 SP1 is now installed on it and the normal (Java) edition
+  runs there.
+- Layout must fill the screen with nothing clipped at the bottom, big touch targets, on-screen numeric
+  keypads where numbers are typed (PIN login and PIN settings).
+
+Separate edition - DO NOT MIX:
+- "Edition XP" is a separate, touch-first native C++ Win32 edition for Windows XP (latest XP V2.3.7, local
+  only, not on GitHub).
+- This brief is about the Java Windows 7/10 edition ONLY. Never carry a change ordered for one edition into
+  the other unless the owner explicitly asks for both.
+
+Printer / cash drawer:
+- Shop printer: Xprinter XP-470B thermal LABEL printer (4 inch, 203 dpi, max print width 108 mm, media
+  20-118 mm, USB, TSPL/EPL/ZPL/DPL, Windows driver). Paper will be a continuous roll, not labels. The
+  owner has the printer but no paper yet.
+- Cash drawer: iDiPOS TC-C1, RJ10/RJ11 cable, key/lock BROKEN, no voltage label (12V vs 24V unknown). This
+  topic is PARKED by the owner - do not chase it or recommend hardware until he reopens it.
+- The XP-470B has NO drawer (DK) port and CANNOT open the drawer. Opening the drawer electrically needs an
+  80 mm ESC/POS USB receipt printer WITH an RJ11/DK drawer port and autocutter (type Xprinter XP-Q200):
+  app -> printer -> electric pulse -> drawer. An RJ11-looking port on the PC does not drive the drawer.
+
+====================================================================
+3. TECH STACK AND PACKAGING
+====================================================================
+- Java 11 LTS + JavaFX 17 LTS (chosen for Windows 7; also runs on Windows 10). Embedded runtime via jlink.
+  No Java needs to be installed on the shop PC.
+- SQLite local database, single file, fully offline.
+- Data folder: %ProgramData%\Shawarma213\Caisse\ (database caisse.db, attached product photos,
+  sauvegardes\). The installer NEVER touches this folder: data survives upgrade AND uninstall.
+- ONE universal installer detecting 32-bit vs 64-bit Windows and installing the matching runtime (same code,
+  same data). 64-bit: Temurin JDK 11 + OpenJFX 17. 32-bit: Liberica JDK 11 Full x86 with LibericaFX
+  (standard OpenJFX 17 Windows SDK is x64 only).
+- Installer: NSIS, installs to Program Files\Shawarma213\Caisse, desktop + Start-menu shortcuts, registered
+  uninstaller, French. It also creates the data folder and grants the Users group Modify permission on it
+  (icacls) - this fixed a real SQLITE_READONLY bug when the DB was created by an elevated first launch.
+- The installer is unsigned: Windows SmartScreen/Defender may warn. This is a reputation warning, not a
+  virus. The owner runs it via "Informations complementaires -> Executer quand meme". False-positive
+  submission or paid code signing is his decision.
+- PINs are stored salted and hashed (PBKDF2), never in plain text.
+- Open source only: OpenJDK, OpenJFX, SQLite, NSIS, Inter font (SIL OFL). No paid tools or subscriptions,
+  ever.
+
+====================================================================
+4. OFFICIAL MENU - 21 ITEMS, 5 CATEGORIES [8, 2, 6, 5, 0]
+====================================================================
+Prices in DA (Algerian dinars). This menu is official and replaces an older 20-item menu. Verify item by
+item; do not change prices.
+
+Category 1 - Sandwichs & Tacos (8 items):
+  Sandwich shawarma ............ 350
+  Chicken Cheese ............... 400
+  Sandwich shawarma double ..... 450
+  Chicken Cheese Double ........ 550
+  Tacos shawarma ............... 550
+  Tacos M ...................... 550
+  Tacos crispy ................. 600
+  Tacos mixte .................. 700
+
+Category 2 - Poutines (2 items, its own page):
+  Poutine crispy ............... 450
+  Poutine shawarma ............. 550
+
+Category 3 - Box & Plats (6 items):
+  Box Kentucky 4 pieces ........ 500
+  Plat shawarma Arabia ......... 600
+  Plat mixte ................... 700
+  Box Kentucky 8 pieces ........ 900
+  Plat shawarma moyen (2 pers.)  1000
+  Grand plat (4 pers.) ......... 1800
+
+Category 4 - Supplements & Boissons (5 items):
+  sauce toumia ................. 50
+  salade ....................... 100
+  frites ....................... 150
+  canettes ..................... 100
+  Boissons 1L .................. 150
+
+Category 5 - Pack & Promotion (0 items at start):
+EMPTY at first launch. New sections always start empty for the owner to fill - never seed fake packs or fake
+data. A pack is created from the Produits screen with: - free multi-line composition text with quantities,
+any mix (example: "2x Sandwich shawarma + 1 Plat Arabia + 2 Boissons + Sauce toumia"), more than one dish
+allowed; - ONE single manual price for the whole pack (per-item pricing does NOT apply inside a pack, no
+automatic sum); - optional photo (gift icon shown if none); - NO automatic scheduling or promotion expiry. A
+pack sells as ONE ticket line at the pack price. Composition is shown small on the tile (full text in
+tooltip), on the current ticket, in the journal detail and on the printed ticket. Price/composition are
+edited from Produits only; old sales keep their historical price and composition forever.
+
+Product photos: realistic studio-photo pictograms on dark green, one per item, optimized 512 px. Price in a
+HORIZONTAL orange band under each photo (never vertical).
+
+====================================================================
+5. SALE SCREEN (VENTE) - LAYOUT RULES THAT MUST NOT REGRESS
+====================================================================
+- Header: app icon + "SHAWARMA +213" + phone "0552568615", larger, BOLD, professional Mac-like typography
+  (embedded Inter Bold, close to SF Pro). NO search field in the header and NO "Catalogue" title (V2.5:
+  F3 opens a search window). Right side: current seller + PIN state, date/time
+  (Algeria time, always visible), and a big red touch-friendly "X Fermer" close button.
+- TRUE FULLSCREEN (kiosk) at startup (V2.4.3, owner request 2026-12-21): the app takes the WHOLE screen.
+  The Windows taskbar (barre des taches) and the top title bar must NOT be visible while the app runs -
+  a merely maximized window is NOT enough (that was the V2.4.2 bug he reported). Nothing clipped at
+  1024x768 or 800x600. Exit is the big red "X Fermer" button (backup on close must not hang; 12-second
+  watchdog) or Alt+F4, same backup path. Escape must NOT exit fullscreen during a sale (Escape stays for
+  search / ticket cancel). Reglages has a "Plein ecran au demarrage" toggle, ON by default; turning it
+  off returns to a normal maximized window for maintenance, applies immediately and is saved. If the OS
+  drops the app out of fullscreen while the setting is ON, the app re-enters fullscreen by itself.
+- Left sidebar, NARROW and vertical, Mac-style squircle icons WITH names: Vente, Journal, Produits, Stock,
+  Rapport, Reglages; Calculatrice and A propos ALONE at the bottom, separated (V2.5). Clean professional squircle icons with TRANSPARENT corners - no white
+  backgrounds, no white gloss/borders (owner rejected white-background icons as unprofessional). No F-key
+  numbers displayed in the UI; shortcuts stay active, shown in tooltips.
+- Category bar: 5 pills (Sandwichs & Tacos / Poutines / Box & Plats / Supplements & Boissons / Pack &
+  Promotion), EXACTLY EQUAL in width, height and icon size on every screen size, two-line centred text, no
+  word broken in the middle, never squeezed vertical (the "Poutines" pill once collapsed letter-by-letter
+  - that bug must never return). The bar spans only the product area, never over the ticket panel.
+- Product grid: 4 EQUAL columns (25% each), top-aligned, same tile size on every category page, rows at the
+  same height, names up to 3 lines without truncation. Every category starts at the same height (not
+  vertically centred). Whole category visible without scrolling where it fits (max 8 items). One click/tap
+  on a tile = +1 on the ticket.
+- Ticket panel on the right ("Ticket en cours"): the lines list is DOMINANT (about 80% of the panel height);
+  the bottom area is compact - total, monnaie, "Recu (DA)" field, quick-cash buttons, Mettre en attente /
+  En attente (n), VALIDER, Annuler. + / - buttons on each ticket line (line removed at quantity 0).
+- Quick-cash buttons +500 / +1000 / +2000 are CUMULATIVE: each press ADDS to the received amount (total
+  3600, client gives 4000 = press +2000 twice; mixes work: 2000+1000+500 = 3500). Typing the received
+  amount manually still works; the next quick-cash press adds to the typed value. Monnaie (change)
+  recalculates immediately.
+- "Mettre en attente" (hold ticket) STAYS. Several held tickets, list with time + total, recall or delete,
+  persisted in the database, survive restart.
+- NO "Remise" (discount) button - removed completely in V2.4 (button, dialog and F7 shortcut). Do not re-add
+  it.
+- Cloture de journee (day closing / Z) is BACK since V2.5 (owner confirmed 2026-12-22, superseding the
+  V2.4 removal), WITH confirm/cancel anti-misclick dialog showing the day recap (tickets, CA,
+  annulations, remises, achats, fond, especes attendues), Annuler focused by default. F12 or Journal
+  button. After closing: no sale, cancellation or purchase dated that day; next day sales work normally.
+  Closures are listed in Journal (last one) and Rapports. Remise stays removed.
+- Poutine mandatory choice (V2.5): tapping any Poutine opens big touch buttons Frites / Riz / Annuler.
+  Ticket/journal/printed line shows e.g. "Poutine crispy (frites)"; same product+choice merges,
+  different choice is a separate line; price unchanged; stored as line note (also in held tickets).
+  NO free customizations ("sans oignon...") anywhere; paid supplements stay as products. NO drink
+  suggestion/upsell with a sandwich.
+- Touch click sound: touching icons/buttons/tiles plays a short click generated locally and embedded in the
+  app. ON by default, toggle in Reglages, never blocks or delays the action. (The separate missing Windows
+  touch sound is NOT part of the app work.)
+- Classique (mouse + keyboard) is the default interface; Tactile (big tiles) is an optional setting, off by
+  default.
+- Calculator in the sidebar. Escape cancels the current order (with confirmation). Enter validates the sale.
+
+====================================================================
+6. PIN AND ACCOUNTS
+====================================================================
+- 1 administrator + 4 sellers (Admin, Vendeur 1-4). Accounts always exist in the database (guaranteed, even
+  after a restore that contains products but no users - a silent 0-row PIN update was a real bug).
+- PIN is OPTIONAL: toggle in Reglages, OFF by default; when off, the caisse opens directly with admin
+  access.
+- When PIN is on: login screen with account choice and an on-screen TOUCH NUMERIC KEYPAD (the iDiPOS has no
+  keyboard - missing keypads were the main reason "PIN does not work"). Reglages also has a touch numeric
+  keypad to set/change the PIN of the admin AND each seller.
+- Activating PIN is REFUSED if no code is set yet.
+- PIN saving is verified immediately after writing.
+- Seller with PIN on: Produits read-only, Reglages admin-only. Admin manages users, prices and settings.
+
+====================================================================
+7. JOURNAL / HISTORY
+====================================================================
+- Every validated sale is recorded permanently: date, Algeria time, seller, lines, quantities, prices AT THE
+  TIME OF SALE, total, received, change.
+- Journal screen: filter by date/period (day, week, month), ticket number or seller; click a ticket for
+  detail; reprint.
+- Day/week/month totals. Admin-only cancellation of a past sale, kept visible and traced - never silent
+  deletion.
+- History is local (SQLite), included in the automatic backup, independent of internet and of printing.
+
+====================================================================
+8. PRODUITS (PRODUCT MANAGEMENT) - PRICES EDITED HERE ONLY
+====================================================================
+- Admin adds a forgotten/new product in-app: name, price (DA), category chosen from 5 always-visible pills
+  with icons, free composition/description text, optional photo, active/inactive. It appears immediately
+  in its category page, no code change, no reinstall.
+- Existing prices (including the original 21) are edited ONLY from Produits, never from the sale interface:
+  select product, current price in "Prix (DA)" field with -50/+50 steps, explicit "Enregistrer le prix"
+  button, validation integer > 0, confirmation old price -> new price.
+- A new price applies to future sales immediately; already recorded sales, journal and reports keep
+  historical prices.
+
+====================================================================
+9. STOCK, ACHATS, REPORTS, FOND DE CAISSE
+====================================================================
+Stock:
+- 12 common ingredients seeded at quantity 0. Add/edit ingredients; movements in/out/adjustment with reason
+  and user.
+- Supplier purchases with weighted-average unit cost.
+- Low-stock alerts: highlighted rows + "Stock (n)" sidebar badge.
+- Optional recipes linking products to ingredients; automatic deduction on sale; NEVER blocks a sale if
+  stock is low/negative.
+
+Achats (daily purchases, inside Stock):
+- Tabs: Stock | Achats du jour | Historique | Mouvements | Recettes. EMPTY at start, no pre-filled
+  purchases.
+- Free-text article, date (today by default), category (Ingredients / Boissons / Emballage / Autre),
+  quantity + unit, unit price, automatic total, optional supplier/note.
+- Two explicit modes: "Depense seulement" (expense only, no fake stock) or "Au stock" (chosen ingredient:
+  quantity + weighted average cost updated).
+- Admin edit/delete; seller (PIN on) read-only. Deleting a stock purchase already consumed is refused with
+  an explanation - never silent negative stock.
+- Historique filtered by period + search, totals day/7d/month. Table headers short and readable on one line.
+- Balance "Ventes - Achats" shown in Achats du jour, Historique and Rapports, signed green/red, honestly
+  labelled as NOT net profit.
+
+Reports (Rapports):
+- Period day/week/month or free dates: revenue (CA), ticket count, average ticket, best sellers, sales by
+  category and by seller, estimated gross margin via recipes with coverage %, Achats (expenses) and Ventes
+  - Achats as separate lines (never deducted twice from the margin), comparisons today/yesterday and 7
+  days / previous 7 days.
+
+Fond de caisse:
+- Morning change float entered in Reglages. Expected cash = fond + net sales of the day. (Owner liked this
+  feature.)
+
+====================================================================
+10. SAUVEGARDE (BACKUP) - ALWAYS ON, INVISIBLE
+====================================================================
+- Automatic backup is ALWAYS ACTIVE with zero configuration and CANNOT be switched off: once a day on open +
+  on every close, 7 copies kept, local folder %ProgramData%\Shawarma213\Caisse\sauvegardes, survives
+  upgrade and uninstall.
+- Each backup is a complete atomic .zip (temporary file then rename): consistent database via VACUUM INTO
+  (products, packs, compositions, prices, journal, stock, achats, settings, hashed PINs) PLUS attached
+  product photos.
+- Optional external copy to a second disk / USB key (7 copies). Absent USB = clear warning in Reglages,
+  never blocking; the local backup is always done. "Sauvegarder maintenant" works without USB.
+- Restore accepts the new .zip or an old .db file, verifies the archive before touching anything, takes a
+  full safety copy of the current state first, restores photos, re-runs migrations.
+- NO technical backup/path text on screen (the long "Donnees : C:\ProgramData\..." writing was ordered
+  removed). Backup runs silently in the background; closing the app writes the backup off the UI thread
+  with a watchdog so closing never hangs, even on the slow Atom machine.
+- Existing databases must migrate without data loss (categories, composition, achats table, V2.5 note +
+  numero_facture columns additive).
+- Portable backup (V2.5): Reglages Exporter (zip file to USB) / Importer (validate, safety copy of
+  current data first, restore DB+photos+settings, restart prompt). Works between installations, offline.
+- Windows autostart (V2.5): Reglages toggle, OFF by default, HKCU Run entry via reg.exe pointing at
+  lancer-caisse.bat, plain French error message if Windows refuses.
+- Drawer test (V2.5): Reglages diagnostic button. Explains chain caisse -USB-> 80mm receipt printer
+  (DK/RJ11 port) -RJ11-> drawer; sends ESC/POS kick ONLY if printing enabled + printer present + user
+  confirms; never blocks a sale; never claims the drawer opened (wiring/voltage 12V vs 24V unconfirmed).
+- Purchase invoices (V2.5): numero de facture field on achats, table column "N° fact.", searchable,
+  shown in stock movement motif.
+- Low-stock alert before closing (V2.5): water/drinks + packaging (Boites, Sacs, Papier aluminium,
+  Serviettes seeded in stock) below threshold -> ONE alert per day on close, then closing proceeds.
+  MEAT EXCLUDED (owner skewer rule). Default thresholds only if admin set none: Eau 6, Canettes 12,
+  Boissons 1L 6, Boites/Sacs 20, Papier/Serviettes 2.
+
+====================================================================
+11. DESIGN SYSTEM
+====================================================================
+- Theme (V2.5): DEFAULT "Vert & Orange" - dark green background, ORANGE writing, logo colours (white kept
+  for prices/totals/light ticket panel for readability). Theme selector in Reglages: Vert & Orange /
+  Verre iOS (liquid glass) / Nuit orange. First V2.5 run switches to the new default once; the admin
+  choice is then kept. Themes/icons are project-made CSS in MIT style, embedded licenses file
+  (resources/licenses.txt); NO GitHub asset was downloaded - say so plainly, never claim otherwise.
+- Typography: embedded Inter (Regular/SemiBold/Bold) everywhere, iPhone-like by default, including dialogs,
+  alerts, PIN screen and calculator. Header title and phone larger and BOLD, Mac-like. Only exception:
+  printed ticket in monospace for column alignment on thermal paper.
+- Icons: iOS squircle badge icons, one per destination/category, clean and professional, transparent
+  corners, NO white backgrounds. Harmonious selection: constant 2.5 px ring reserved in every state (no
+  layout shift), radius concentric with the card/photo, orange gradient matching the price pill.
+- Prices: horizontal orange pill/band under each photo.
+
+====================================================================
+12. KEYBOARD (FULL CONTROL, NO MOUSE NEEDED)
+====================================================================
+- Arrows move the tile selection in the 4-column grid (wraps at edges). Tab / Shift+Tab next/previous tile
+  (wraps; from search or Recu field, Tab returns to tiles).
+- Space or + adds 1 of the selected product; - removes 1 (main keyboard and numpad). Clicking also selects.
+- Ctrl+1..5 switch category. PageDown/PageUp next/previous category (wraps over 5). F3 or Ctrl+F opens
+  the search WINDOW (type, arrows, Enter adds to ticket - poutine then asks frites/riz, Escape closes);
+  typing a letter outside a field opens it with that letter. No search bar in the header.
+- Ctrl+Z undoes the last ticket addition (repeat to go further).
+- F1-F12 ALL work (V2.5, capture phase, even inside fields; help list in Reglages): F1 Calculatrice,
+  F2 Vente, F3 Recherche, F4 Journal, F5 Produits, F6 Stock, F7 Rapport, F8 Reglages, F9 Mettre en
+  attente (or held list if ticket empty), F10 focus Recu / encaisser, F11 fullscreen toggle,
+  F12 Cloture du jour (with confirmation).
+- Enter validates, Escape cancels order with confirmation.
+- No shortcut numbers displayed in the UI; tooltips remind them. Typing in fields is never intercepted.
+
+====================================================================
+13. VETOES AND DEFERRED ITEMS - DO NOT ADD
+====================================================================
+- NO Remise (discount) - removed V2.4, still removed in V2.5. Do not re-add.
+- Cloture de journee: removed V2.4, BROUGHT BACK V2.5 at the owner's confirmed request, with
+  confirm/cancel and day lock. Do not remove it again unless he says so.
+- NO dual customer/kitchen ticket and NO daily order number - built once, then removed at the owner's order
+  ("لا مكانش نحيها"). Single customer ticket only.
+- Quarterly charges (electricity, water, taxes, CASNOS): DEFERRED by the owner ("remove all that, I will
+  think about it and add it later"). NOT implemented. Add only if he asks.
+- Themes: only the three V2.5 themes above; no downloaded assets claimed as MIT/GitHub.
+- NO technical paths/backup text on screen.
+- Do not add anything unasked. New sections start empty.
+- A change for one job/edition never leaks into another (example: a zero once added to menu-design prices
+  applied to that menu only, never to caisse prices).
+
+====================================================================
+14. PRINTING
+====================================================================
+- Printing is OPTIONAL, OFF by default, enabled in Reglages. Roll width adjustable 58/80/100 mm (80
+  default), test-ticket button. Printed via the Windows driver; ticket logo simplified black-and-white;
+  "ORIGINAL TASTE" line stays on the printed ticket (adding the phone number to the ticket was offered and
+  is still unanswered - do not assume).
+- A sale ALWAYS validates without printer or paper: no blocking, no error message. Tickets stay in the
+  journal for reprint.
+- Real XP-470B printing is still untested (no paper yet) - say so plainly; do not claim it works until
+  tested on the real printer.
+
+====================================================================
+15. VERSION HISTORY AND CURRENT STATE
+====================================================================
+- V2.1 (2026-12-19): 4 category pages (Poutines alone), smaller tiles, full keyboard, cloture Z, fond de
+  caisse, held tickets, remise, fixed launcher that had prevented opening on Windows 10.
+- V2.2 (2026-12-19): SQLITE_READONLY fix (installer icacls permission repair on the data folder).
+- V2.3 (2026-12-19): published then as release "caisse-v2.3" in Xiion88/Shawarma-213 (that release and
+  its tag were DELETED on 2026-12-22 after V2.5.2 was verified; repo made PUBLIC the same evening). Bundles: keyboard pack, Verre iOS sole theme, squircle icons, harmonious
+  selection, 3D Windows icon, Info credit, category pills in product form, admin price editing from
+  Produits only, Inter font, 5th empty category Pack & Promotion, cumulative +500/+1000/+2000, always-on
+  sauvegarde, Achats quotidiens with Ventes - Achats balance.
+- Project was then REOPENED by the owner (2026-12-20, "do not finish the project") and stays OPEN. V2.3 was
+  tested on the red iDiPOS (Windows 7 SP1) and he dictated fixes:
+- V2.4 (2026-12-20, local, not published): Poutines pill horizontal; maximized layout filling the small
+  screen, big red X Fermer; icons redone without white background; PIN fixed (touch keypads in login +
+  Reglages, admin + 4 sellers, activation refused with no code); technical sauvegarde/path text removed
+  from screen; ticket list dominant, compact bottom; Remise removed; Cloture journee removed; touch click
+  sound on by default with Reglages toggle.
+- V2.4.1 (2026-12-20, local): header phone 0552568615 instead of ORIGINAL TASTE, larger bold Mac-like Inter
+  header.
+- V2.4.2 (2026-12-21, local): 5 category pills exactly equal in width/height/icon; product grid 4
+  equal top-aligned columns, same tile size on every page, long names untruncated; Achats table headers
+  readable on one line.
+- V2.4.3 (2026-12-21, local): true fullscreen/kiosk at startup - no Windows taskbar, no title
+  bar; exit via red X Fermer or Alt+F4; Escape never exits fullscreen mid-sale; "Plein ecran au
+  demarrage" toggle in Reglages, ON by default. The red iDiPOS now runs Windows 7 SP1 (owner confirmed
+  2026-12-21), so this Java edition is the one used on it, not the separate XP edition.
+- V2.5.0 (2026-12-22, local at the time): the owner's 23 improvements applied in full (he confirmed
+  "apply them all here"), Cloture return included. See sections 1, 5, 10, 11, 12, 13 above.
+- Delivery rule: keep ONLY the newest release, delete the old one after verifying the new asset; never label
+  a release "essai". GitHub publishing is the owner's call.
+- Still pending (do not chase): owner's real-iDiPOS test of V2.5.2 (fullscreen taskbar hidden, autostart,
+  F1-F12 on his keyboard, poutine choice by touch, cloture confirm, drawer diagnostic, data preserved
+  on upgrade), real printing once paper/printer are sorted, drawer voltage/wiring unconfirmed, phone
+  number on printed ticket unanswered.
+
+====================================================================
+16. TESTING AND DELIVERY REQUIREMENTS FOR YOU
+====================================================================
+- Compile with JDK 11. Run a full --selftest covering at least: 21 products seeded in categories
+  [8,2,6,5,0]; a sale recorded and re-read in the journal; pack creation/sale as one line; cumulative
+  quick-cash; PIN admin/seller/wrong code/activate/deactivate; price change keeps old sales at old price;
+  stock recipe deduction; achats expense vs stock + Ventes-Achats; backup with zero configuration,
+  rotation of 7, restore brings back data and photos; old database migration opens fine; click-sound
+  resource loads; fullscreen setting ON by default and toggle round-trip.
+- Screenshots at 1024x768 (all 5 category pages) and 800x600 (hardest pages), plus Reglages, PIN screen and
+  Achats. LOOK at every screenshot yourself: equal pills, aligned grid, nothing clipped, no white icon
+  backgrounds, no technical text, no Remise, Cloture confirm dialog readable, Mettre en attente present, phone in header, no header search bar.
+- Rebuild the universal 32+64-bit NSIS installer; verify version metadata inside the .exe matches the
+  claimed version, verify the ZIP contents (Setup + Darija install guide), report file sizes and SHA256
+  hashes.
+- The install guide is in Algerian Darija, simple numbered steps: unzip, run Setup, upgrade keeps data,
+  SmartScreen step, first test sale, what to photograph and send back if an error shows.
+- Deliver the ZIP file directly. State plainly what you tested and what still needs the owner's real-machine
+  test (iDiPOS touch/PIN/sound, shop PC, real printing). Project stays OPEN after delivery for the next
+  round of his corrections.
+
+- V2.5.1 (2026-12-22, local): drawer test assuming 12V (owner
+  request). Settings: drawer voltage selector 12V (default, owner's
+  ASSUMPTION, NOT confirmed on his label-less TC-C1) / 24V persisted, with
+  warning to verify the drawer label before connecting (wrong voltage can
+  damage solenoid/printer DK port). Button "Tester ticket + tiroir":
+  diagnostic + confirm, prints test ticket THEN sends ESC/POS kick
+  ESC p 0 25 250 (pin 2, 50ms on / 500ms off) raw to the Windows default
+  printer; printing disabled / no printer = explanation, nothing sent.
+  Optional auto-open drawer after validated sale + successful ticket
+  print (default OFF until his real test succeeds), never blocks/undoes
+  a sale. Selftest: exact kick bytes, 12V default + 24V round-trip,
+  ticket-then-kick order on fake sink, disabled/no-printer sends nothing,
+  auto off by default. Physical opening NOT tested here: needs his 80mm
+  printer WITH DK port + drawer wired to it; XP-470B cannot do it; 12V
+  assumed, not confirmed.
+
+- V2.5.2 (2026-12-22, CURRENT, PUBLISHED): screen-fit fix. Owner photo on
+  the red iDiPOS (Windows 7 SP1): window shifted left, sidebar and
+  first product column clipped, Windows taskbar visible, cannot
+  resize. Cause: scene created fixed 1280x800 and JavaFX fullscreen
+  not engaging on that graphics driver, leaving an oversized shifted
+  window on a 1024x768 screen. Fix: scene born at the real screen
+  size; UNDECORATED stage positioned by the app on the exact primary
+  screen bounds (covers taskbar) BEFORE also requesting JavaFX
+  fullscreen (if refused, the bounds base stays correct); guard that
+  re-centres immediately if Windows/driver moves or resizes the kiosk
+  window; re-assert on show + 600ms + 2s; min window size lowered to
+  600x450; fullscreen toggle OFF/F11 = undecorated window centred in
+  the visual bounds, draggable by the app top bar (maintenance);
+  Escape never exits, red X Fermer/Alt+F4 close with backup. Settings
+  diagnostic line: detected screen resolution + window rect. Selftest
+  bounds-fit logic (kiosk rect = screen rect at 1024x768 and 800x600),
+  screenshots verified complete at both sizes; real iDiPOS retest
+  still needed (sidebar visible, taskbar hidden, nothing clipped).
+  Published 2026-12-22 evening at the owner's order as release caisse-v2.5.2, marked Latest, sole asset
+  Caisse-Shawarma-213-V2.5.2-21-articles.zip (82.5 MB); old caisse-v2.3 release+tag deleted; the 21
+  product images are in the repo under images-produits/; repo changed private -> PUBLIC at the owner's
+  explicit confirmed request so ChatGPT can read the codebase. Project stays OPEN. XP edition untouched
+  and still local only.
+
+END OF BRIEF - Caisse Shawarma +213, V2.5.2, project open.
+

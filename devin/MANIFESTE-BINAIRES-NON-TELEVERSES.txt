@@ -1,0 +1,91 @@
+SHAWARMA +213 - PAQUET DEVIN SUR GITHUB: LIMITES HONNETES
+======================================================================
+
+Ce dossier devin/ contient TOUTES les parties TEXTE (UTF-8) du paquet
+projet-shawarma213-complet-devin.zip (16 Mo, 84 fichiers).
+
+NON televerses ici (binaires, le connecteur GitHub de Muse n'accepte
+que du texte UTF-8): les images (produits, interfaces, logo, icones),
+les .exe (Setup V1.1.0 + exe), les .ico.
+Pour les mettre sur GitHub: les televerser manuellement en Release asset
+du repo Xiion88/Yacine-shawrma, ou pousser le ZIP complet en local git.
+Le ZIP complet reste la reference: projet-shawarma213-complet-devin.zip
+
+sqlite3.c (9 282 866 octets) n'est pas reduplique ici: il est deja dans
+ce repo en 6 parties sous src/sqlite/parts/, reassemble par build.sh.
+
+FICHIERS TEXTE TELEVERSES (11):
+  devin/00-LISEZ-MOI-DEVIN.txt  8559 octets  sha256=e1876d4ef49ef4a01cb9d6cb098d78d2ac5b10e99eb4aba649d8478989fec2f5
+  devin/caisse-win7-cpp-sqlite/GUIDE-DARIJA.txt  2293 octets  sha256=feb5e4d787e47f8d741958f71085d4e19bcc7ab17ce40b52ff3829fb5a1e3da9
+  devin/caisse-win7-cpp-sqlite/README.md  483 octets  sha256=1c037b34fa8fc125921aceb0e24ef04c1887f9ff7d8e262c1c1a7f22fc22450b
+  devin/caisse-win7-cpp-sqlite/build.sh  1479 octets  sha256=614091368f4f033c162be5438b4c0e6666d3633ca74ac3e798dad0d4274cfd1a
+  devin/caisse-win7-cpp-sqlite/packaging/audit-imports.py  4394 octets  sha256=71ebb811d83ca42a10d2db6a94433805d93d8aa09b2cab02e8e14327d4f6e7a2
+  devin/caisse-win7-cpp-sqlite/packaging/installer-win7.nsi  5023 octets  sha256=6245abc32f51da3c9d7b3023ce3f28cb5345944285039ee77e6b1e680a8b60e1
+  devin/caisse-win7-cpp-sqlite/packaging/make-ico-xp.py  2417 octets  sha256=f98a58c93d2b8aecdb8e36558616d57007be76f0f4a6a94bb29aab853a3d753f
+  devin/caisse-win7-cpp-sqlite/src/app.rc  681 octets  sha256=bc79c6c422edcfc8ec4873b5cddeb5c05dcbf861700b0650caa732e9553fe1e9
+  devin/caisse-win7-cpp-sqlite/src/main.cpp  175401 octets  sha256=08d284855deafca9e0877a0d5877fa63169a0c1c2e4e02f88b4b841176c68295
+  devin/caisse-win7-cpp-sqlite/src/sqlite/sqlite3.h  661968 octets  sha256=abd1514e0351f79393d1be882830afdb40a8099e8257f311f0bfdf8486f11bea
+  devin/docs/caisse-shawarma-213-complete-project-english.txt  33557 octets  sha256=153b422fc4b4975907a03a801df2601f74b0e80f453a74c27d61d073419a493e
+
+FICHIERS NON TELEVERSES (61):
+  caisse-win7-cpp-sqlite/dist/Caisse-Shawarma-213-Win7-V1.1.0-Setup.exe  3198413 octets  sha256=858671d19eb7bfbfc24c4b46fda42442fa4d33e43cddffb1bd9e0623d24205b6  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  caisse-win7-cpp-sqlite/dist/Caisse-Shawarma-213-Win7.exe  1949696 octets  sha256=11948946eefd37ca0de656a85ead537c872392e06bbe5a15cd534e5e150f9b1a  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  caisse-win7-cpp-sqlite/packaging/caisse.ico  166275 octets  sha256=b254470cce25aceaabf2bb10007488c7444b9a0602513c602006a9c4b5b92297  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  caisse-win7-cpp-sqlite/src/caisse.ico  166275 octets  sha256=b254470cce25aceaabf2bb10007488c7444b9a0602513c602006a9c4b5b92297  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  caisse-win7-cpp-sqlite/src/sqlite/sqlite3.c  9282866 octets  sha256=e3f5d6901e7492af4a1fc8c4d745cae84c264942524c3fbfc02b82a5ca8818c8  [sqlite3.c 9.28 MB: deja dans le repo en 6 parties src/sqlite/parts/ (reassemble par build.sh racine)]
+  images/interfaces/apercu-caisse-rust-achats.png  131550 octets  sha256=eb475508aabcbaaa5179531b323f29260cb26b0f9f70c1a2fb62342e3bf3edd7  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/interfaces/apercu-caisse-rust-apropos.png  448731 octets  sha256=9f024b25e7f51d4a7de10d602953b40a8ce5d3ad525cf2afa893990969757ebf  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/interfaces/apercu-caisse-rust-attente.png  125671 octets  sha256=4cb0845cf83728d92b6fc7b476af6911973b735ce9de9a73b89f8290e8d4986b  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/interfaces/apercu-caisse-rust-bilan.png  134504 octets  sha256=528882e4d72cc35f51fbe51268c738520aac2757480e484ffd8c7420e6cb87e6  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/interfaces/apercu-caisse-rust-demarrage.png  525953 octets  sha256=32e4eaa8577fb3f5c73c81d5ca2495da4635ba941168754baeca26b5079275f3  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/interfaces/apercu-caisse-rust-fermeture.png  379597 octets  sha256=16d9de3dff495b09724c48e6f7cae393e643e6f6534f96a9bc46945ca55d139a  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/interfaces/apercu-caisse-rust-jour.png  752879 octets  sha256=e6d14ef5bf39ab327ea2b53929bc0f12250507a283078b79e833172ab904317c  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/interfaces/apercu-caisse-rust-journal.png  159901 octets  sha256=352b332e1ec8e162edcf97cf6c9dcb87baa5c1103256b14c40c35118251a8743  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/interfaces/apercu-caisse-rust-login-jour.png  303196 octets  sha256=523e589f81561998e755e3320857deaf35a8d4313b6e02906b8373fe58c9bf8f  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/interfaces/apercu-caisse-rust-nuit.png  773512 octets  sha256=3dd2be2d7a4b21fadcb10e0f132e176f931d81ff3cb95a3e8d6842d7635a4d45  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/interfaces/apercu-caisse-rust-reglages.png  315624 octets  sha256=be2b5c5bfc6da3e71aec7cbd2b7746ee8523097d506309dafa24125a2d258f5c  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/interfaces/apercu-caisse-rust-sauvegarde.png  301850 octets  sha256=c178ca78115141f07fddec3db4dedbc5d321810b17f9678f4fb22f81e1dfe040  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/interfaces/apercu-caisse-rust-stock.png  135129 octets  sha256=72026ed4b94b90f92a3eef92d059e5d4c6dfc8cfcc9c520f9e684a5507e9ce04  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/interfaces/apercu-caisse-rust-tables.png  739682 octets  sha256=6c7c9d8a16bb3b4bbc82fa9688490fd8283012366f15a8d82fd5aee6ff5fcccd  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/interfaces/apercu-caisse-rust-tailles.png  596261 octets  sha256=be6ffa685873eca9bfb8bc23a83dd634452c0552341415af9ab0b0d13fa11ddd  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/interfaces/apercu-caisse-rust-tickets.png  181076 octets  sha256=42030efe4f011f8fb7e9ccc530f4eeb8cca4a6b0c6a5907d8489547b2c074292  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/1000100352_0_u2on.jpg  240877 octets  sha256=aa38caee9ac6a349fa8a494ee67983fff9e0254c2751f643beebe4b897060d4f  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/caisse-icon.png  1494711 octets  sha256=84ef804a509209a527f2038305bf7112a022a184fe98ec9fba31d87a4b23e194  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/icons/attente.png  15721 octets  sha256=392bb86125613b2986371a1be7aff26c187f50ee9fb52ac08e0d7a637850f825  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/icons/calcul.png  13327 octets  sha256=6972d1c7386b44d2d67d0f97757f9dea0fd7143f78b9ac03b8549e3af8d3ba3e  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/icons/cat-boissons.png  12598 octets  sha256=0e7de70045c4cbf4920a8ac2b85c2a10eaa4a13f6f6be807121006f4ff49e1d3  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/icons/cat-pack.png  12789 octets  sha256=a7ad6f37236f779cabfa4b779eb9c092d2f48ca05e40afa4821fe2b920f02113  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/icons/cat-plats.png  13255 octets  sha256=a7355b65c8b75b89cf865d3c5393b91a18d2f127bf36bfda0ff7b7a4f9cf4f15  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/icons/cat-poutines.png  14750 octets  sha256=11ef16fbf26df95a20d7222d6e84080b5b102b3b09f3ea094e088c2e2b9cdf14  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/icons/cat-sandwichs.png  14459 octets  sha256=0321d10da22bb8b9f7f33f950f626b509fc1e3e9b25c385f0eea7d7da69a922f  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/icons/info.png  15741 octets  sha256=d539da65d8737719b8db81e345a26d6b6d91f3ffd4e08da1e93d1b9ba26f705b  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/icons/journal.png  12343 octets  sha256=67aea390f5856e5df30943b7937dca77f5a7a35bffcf74b0df1d12d9e4fb11a2  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/icons/produits.png  12984 octets  sha256=ee848044b15f3f289f49c10ec05511411b7201b216aada7113513f3c82644ec4  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/icons/rapport.png  10989 octets  sha256=393408718baedda7b7b96be57c2e0fc65658008bd01d3febb5d0d00018d93b5c  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/icons/recu.png  11673 octets  sha256=ac4a04d45307d3108e8f77927454bf419a8a87d45449b0dda5c7242b9b026d83  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/icons/reglages.png  15064 octets  sha256=796a53598525feb6ce98d08f85ca94a2d3ca0adf12b865679046da3f807fcfdc  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/icons/stock.png  15722 octets  sha256=36b02af8b279ee0a0b5b9d950f96e5792cb666d69ae3c9b5a6ecc211fdf34996  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/icons/vente.png  12008 octets  sha256=99e3e337ff2ff1ab2d70046f0383e9a42ad362916043d90e09681d36e72f7cc9  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/logo-original.jpg  240877 octets  sha256=aa38caee9ac6a349fa8a494ee67983fff9e0254c2751f643beebe4b897060d4f  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/logo-icones/logo-ticket.png  3358 octets  sha256=2859d7b42bf3b7ad0e1de1c6dc7337c5c0fa823bebb48ec576100eea143c3478  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/01-sandwich-shawarma.jpg  48034 octets  sha256=800ed4bf1f011b8eff88d425af3c0256d82e5105eafe3db6a94db073c7b23b93  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/02-sandwich-shawarma-double.jpg  54878 octets  sha256=00490364c519a08d19d0bb746b43ca776ba91ea4a52c27989c2158f0524cd4f0  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/04-tacos-shawarma.jpg  38635 octets  sha256=b7493e4baf36aee9feb2c4ab91a4dbceb2de5811f90be761ffe771a86347b24a  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/05-tacos-m.jpg  40852 octets  sha256=fd91bde11167cc2b2d7ab26f95311332fbf2d5e03be0e914924342d835f20355  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/06-chees-crispy-normal.jpg  43616 octets  sha256=c1e0999789fa65459b79c08d32cfabb49af8ef478eb5dbd7527d2e866104fee6  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/07-chees-double.jpg  49058 octets  sha256=35afb1be3c2a853256170905ff285604f480e836693abb34de4b586748273908  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/08-box-kentucky-4-pieces.jpg  51009 octets  sha256=369e3b07b6fc6934fa3f12db286e20752f60507e804ee2cee68431657f93db57  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/09-box-kentucky-8-pieces.jpg  55898 octets  sha256=e02951543c8dc774bc4134ec5dac09118e3b8c79a67447511cde5fcae2d143f9  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/11-plat-shawarma-arabia.jpg  55983 octets  sha256=8e97c3c30fb959af4399bd905201967225cce9fd94b76a2e8776614a0595b5ba  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/12-plat-shawarma-moyenne.jpg  57334 octets  sha256=9571e32caa6e451d654a6a54542aed6fa1248f309a28b04d313d35f21f5151e7  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/13-plat-mixte.jpg  56625 octets  sha256=0ce2d7c85c121f9611bc7a336f83318a9360360c1e5b6451e615a0fe88f20fca  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/15-plat-grand.jpg  61842 octets  sha256=dd678eaf465e2ebf49bc6a9d2d187d134878b9a34f198644d51178abe2ae3b59  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/16-supplement-salade.jpg  36656 octets  sha256=1e8b584a71be2c655ec854747f9034852359c22bc5764807c00ea97beb0df1cd  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/17-supplement-frites.jpg  29917 octets  sha256=05712a6d28c4e04cc96c950120fdf2e61212fd837126bedac6d8c14ccbdd79bb  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/18-supplement-sauce-toumia.jpg  19640 octets  sha256=d63760d7ded391ca819b3985c35ff78652a2bbffb2306408b543640fe9323cf5  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/19-les-canettes.jpg  26347 octets  sha256=f707eafa53d263d614a6820b855f3d0d35540f5dce52f53c04b4d7aa30c22da5  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/20-boissons-1l.jpg  23984 octets  sha256=3bb14fa9de61f57edfa7393a0a892522a17f1298fc9b5f429cc98ceda1f9f89f  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/21-poutine-crispy.jpg  55104 octets  sha256=cd2b3e8e50c0614fca83ac3271352ad8fafd5d7f3e0c85df2b3c7e906b5f6122  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/22-poutine-shawarma.jpg  55379 octets  sha256=ad45a9ec8f226e3bff8dca8d728f7633ea84509fbcd87afd0395e34bfc6b9c58  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/23-tacos-crispy.jpg  53306 octets  sha256=1e306936285364829dc50b5037f5407ec374e70cc3a2109ea16a43b637825ed0  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]
+  images/produits/24-tacos-mixte.jpg  57442 octets  sha256=4692d26c06eccfeb72344dad446ae5dd6f21f6389def11934fa240cf729383a3  [binaire: connecteur GitHub Muse = UTF-8 texte seulement]

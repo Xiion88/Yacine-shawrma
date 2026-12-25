@@ -1,0 +1,139 @@
+PROJET SHAWARMA +213 — CAISSE COMPLETE — BRIEF POUR DEVIN (corriger et developper)
+==================================================================================
+Date: 2026-12-25. Proprietaire: Ouadah Bensalah Nassim, +213779111021,
+Xiion@icloud.com, OUED RHIOU. Telephone boutique: 0552568615.
+Repo GitHub public (source): https://github.com/Xiion88/Yacine-shawrma
+Note: le Setup.exe n'est pas sur GitHub (binary); il est dans ce ZIP.
+
+MISSION
+-------
+Corriger, tester et developper l'application caisse ci-jointe. Ne pas repartir
+de zero: auditer le code, corriger les bugs, ameliorer sans casser les regles
+ci-dessous. Livrer: code corrige + build reproductible + Setup + rapport de
+tests. Signaler honnetement ce qui n'a pas pu etre teste sur machine reelle.
+
+CONTENU DU ZIP
+--------------
+- caisse-win7-cpp-sqlite/ : source complete (src/main.cpp ~2464 lignes,
+  src/sqlite/ amalgamation 3.50.4, packaging/ NSIS, build.sh), GUIDE-DARIJA.txt,
+  dist/ avec exe + Setup V1.1.0 prets.
+- images/produits/ : photos produits (20 utilisees + anciennes).
+- images/interfaces/ : maquettes validees par le proprietaire (jour/nuit,
+  tables, tickets, journal, stock, achats, bilan, login, reglages, a propos,
+  demarrage, fermeture, sauvegarde, attente, tailles). L'UI reelle doit
+  ressembler a ces images: Mac glass, boutons iPhone capsule, jour BLANC,
+  nuit VERT FONCE, fond Food Doodle discret derriere cartes opaques,
+  texte toujours lisible, cartes egales et alignees.
+- images/logo-icones/ : logo fourni par le proprietaire (source unique),
+  logo-ticket.png thermique noir/blanc, icones.
+- docs/ : ancien brief anglais (reference, peut etre depasse sur les prix).
+
+STACK IMPOSE (ne pas changer sans accord)
+-----------------------------------------
+- C++ natif Win32, 32-bit i686, static, Windows 7 SP1 (machine iDiPOS tactile,
+  32-bit). PAS de Rust, PAS de Python, pas de Java/.NET/Electron dans cette edition.
+- SQLite embarquee statiquement (aucune DLL a installer), WAL,
+  synchronous=FULL, integrity_check, transactions. Donnees:
+  ProgramData\Shawarma213\CaisseWin7\caisse-win7.db ; ancien .dat migre
+  automatiquement et reste en export/fallback.
+- Build: ./build.sh (mingw i686, _WIN32_WINNT bas, audit imports: zero fonction
+  Vista+). Installer NSIS: bureau + menu Demarrer + demarrage Windows,
+  donnees conservees a la desinstallation/mise a jour, icone = logo partout
+  (exe, bureau, barre des taches, menu Demarrer, petit format).
+- Selftest: exe --selftest <dir> (92 checks annonces, dont migration + 1000
+  operations). A VERIFIER: jamais execute sur vrai Win7/iDiPOS ni vraie
+  imprimante; Wine32 absent cote auteur. C'est le point n.1 a corriger/prouver.
+
+CATALOGUE (20 produits [7,2,6,5,0], prix DA, Pack & Promotion vide au depart)
+------------------------------------------------------------------------------
+Sandwichs & Tacos (7): Sandwich shawarma 350, Chicken Cheese 400,
+Sandwich shawarma double 450, Chicken Cheese Double 550,
+Tacos shawarma M550/L650/XL800, Tacos crispy M550/L650/XL800,
+Tacos mixte M700/L850/XL1000. (Le produit separe "Tacos M" est SUPPRIME.)
+Poutines (2): crispy 450, shawarma 550; choix Frites/Riz OBLIGATOIRE.
+Box & Plats (6): Box Kentucky 4p 500, Plat Arabia 600, Plat mixte 700,
+Box Kentucky 8p 900, Plat moyen 2 pers. 1000, Grand plat 4 pers. 1800.
+Supplements & Boissons (5): Sauce toumia 50, Salade 100, Frites 150,
+Canettes 100, Boissons 1L 150.
+Pack & Promotion (0): vide, l'admin ajoute (prix pack unique, composition libre,
+photo/recette optionnelles, 1 ligne ticket, pas d'expiration auto).
+Photos grandes remplissant la carte, cartes toutes egales/alignees.
+ATTENTION editions: ne pas melanger avec Java (21 articles, Tacos M 550) ni
+Native/telephone (Tacos M 650). Cette edition-ci: regles ci-dessus uniquement.
+
+FONCTIONS EXIGEES
+-----------------
+- Vente tactile: tap = +1, +/- quantite (0 supprime), ligne = prix x qte,
+  total = somme, Remise soustrait, recu - total = monnaie. Especes rapides
+  cumulatives +500/+1000/+2000. Ligne manuelle possible.
+- A table / A emporter a droite (segmented iPhone). A table: 8 tables fixes
+  en bas, 4 sur 4, chacune garde sa commande; occupee = ORANGE "OCCUPEE".
+  A emporter: pas de tables.
+- Remise: bouton panneau droit; sur ticket seulement si remise > 0.
+- En attente persistant, Reimprimer dernier ticket.
+- Alerte table longtemps impayee: codee mais DESACTIVEE par defaut.
+- Journal: filtres, reimpression, annulation (Admin), Cloture la journee,
+  Remise a zero (Admin + PIN + confirmation + sauvegarde avant; produits/prix/
+  stock reel/users/reglages conserves, numero ticket repart a 1).
+- Stock/recettes (ne bloquent jamais la vente), Achats (vide au depart;
+  lie stock = cout moyen pondere reversible, depense seule sans stock;
+  suppression refusee si stock consomme), Bilan = Ventes - Achats.
+  Electricite/eau/loyer SUPPRIMES: ne pas les reintroduire.
+- Fond de caisse, rapports/top produits.
+- Login profils Mac (Admin orange bouclier / Vendeur vert), PIN 4 chiffres
+  PBKDF2-HMAC-SHA256 120k + sel aleatoire, jamais en clair. Reglages Admin
+  seulement: nom vendeur (defaut affiche "Azzedine", exemple), PIN admin
+  (actuel+nouveau+confirmation), imprimante, theme.
+- Jour/nuit: interrupteur iPhone lampe/lune en haut, sans fond derriere
+  profil ni interrupteur; profil+nom en haut sans pilule de fond.
+- Echap: ferme popup d'abord, sinon annule ticket, sinon rien; ne quitte
+  JAMAIS en pleine vente. Quitter par bouton/Alt+F4.
+- Clavier: F1 Caisse, F2 Journal, F3 recherche, F4 Stock, F8 attente,
+  F11 plein ecran, F12 cloture, Tab/fleches, Espace +1, Entree encaisser.
+  (A verifier/cabler reellement dans l'UI native.)
+- Demarrage: fenetre logo + barre de chargement + etapes. Fermeture:
+  confirmation Oui/Non (Echap = Non), sauvegarde complete avant fermeture;
+  si sauvegarde echoue, rester ouvert.
+- Sauvegarde: auto chaque jour a l'ouverture + a la fermeture, 7 copies,
+  copie USB, restauration Admin+PIN avec sauvegarde prealable de l'actuel.
+- A propos: logo grand (sans texte ORIGINAL TASTE), SHAWARMA +213, version,
+  Ouadah Bensalah Nassim, +213779111021, Xiion@icloud.com, OUED RHIOU, MUSE AI.
+- Une seule instance, avertissement si sauvegarde echoue, horloge/date Algerie.
+
+IMPRESSION (imprimante 237B, papier 58mm, longueur selon commande)
+------------------------------------------------------------------
+- Ticket client a l'encaissement: logo thermique noir/blanc, telephone,
+  jour/heure, "TABLE n - Ticket N° x" sur UNE ligne (economie papier;
+  A EMPORTER si a emporter), lignes 1 par produit, sous-total, Remise si
+  presente, separateur, "Total =" SEUL sur sa ligne puis le montant SEUL
+  ligne suivante aligne a droite, recu/monnaie, pied "Bienvenue chez
+  SHAWARMA +213! Merci de votre visite! Bon appetit!". Largeur 58mm par
+  defaut client ET cuisine (reglable), longueur automatique.
+- Ticket cuisine (Envoyer en cuisine, avant paiement): AUCUN logo, AUCUNE
+  boisson (limonade/eau/canettes/1L exclus), aucun prix/Remise/Total, aucun
+  titre au-dessus de la table: commence directement "TABLE n - Ticket N° x",
+  puis produits/quantites/choix en grand (>> L, >> FRITES). Meme numero que
+  le ticket client. Commande boissons seules = pas de ticket cuisine.
+- Impression auto, ne bloque jamais la vente si imprimante absente.
+  Tiroir-caisse: materiel non confirme (12V suppose seulement), laisser
+  optionnel/desactive par defaut, ne rien promettre.
+
+ETAT / LIMITES CONNUES (a corriger en priorite)
+-----------------------------------------------
+1. Jamais teste sur vrai iDiPOS Win7 SP1 32-bit, vrai tactile, vraie 237B.
+2. UI reelle vs maquettes images/interfaces: verifier egalite/alignment/
+   lisibilite en captures reelles jour et nuit, toutes fenetres meme style.
+3. Selftest a executer et faire passer reellement; ajouter tests 1000 ops
+   mixtes (vente/achat/saisie) avec bilan exact et 0 erreur.
+4. Sync serveur/telephone: hors perimetre de cette edition (contrat API v1
+   gele ailleurs; tables/Remise/tailles = discussion v2, pas de changement
+   silencieux). Ne pas ajouter de sync sans accord.
+5. Setup non signe: avertissement SmartScreen possible; le signaler.
+6. Ne rien ajouter de non demande (split payment, fusion tables, etc.
+   refuses/non approuves). Veto = suppression complete.
+
+LIVRABLE ATTENDU DE DEVIN
+-------------------------
+Rapport d'audit (bugs trouves/corriges), code corrige, exe Win7 SP1 32-bit,
+Setup NSIS avec logo partout, resultats de tests reels (machine/VM Win7 32-bit
+si possible), captures jour/nuit, et liste claire de ce qui reste non prouve.
